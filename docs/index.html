@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Glasshouse · learnX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101c1c;color:#f5eedb;font:16px/1.55 system-ui,sans-serif}main{max-width:1130px;margin:auto;padding:22px 4% 60px}header,nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #435551;padding-bottom:15px}small,summary,header{font:13px/1.5 monospace;letter-spacing:.09em;color:#b5d7c5}h1,h2{font:normal clamp(42px,6vw,74px)/1.1 Georgia;margin:26px 0 8px}h2{font-size:29px;margin:12px 0}p{margin:10px 0 20px}button,textarea{font:inherit;color:inherit;background:#1d3230;border:1px solid #49645d;border-radius:9px;padding:9px 14px;cursor:pointer}button:hover,summary:hover{border-color:#d3ecb9;color:#d3ecb9}button[aria-pressed=true],.gold{background:#f2d390;color:#142524;border-color:#f2d390}button:focus-visible,summary:focus-visible{outline:3px solid white}nav{margin:22px 0}section{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}.bench,aside,details{border:1px solid #3d5651;border-radius:16px;overflow:hidden;background:#142625}aside,details,.controls{padding:20px}svg{display:block;width:100%}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.controls button{flex:1;font-size:15px;padding:10px 4px}.status{text-align:center;font:14px monospace;color:#c8e1d3}details{margin-top:16px}summary{cursor:pointer;text-transform:uppercase}textarea{display:block;width:100%;margin:12px 0;cursor:text}li{margin:6px 0}ol{max-height:185px;overflow:auto;padding-left:30px}.petal{transition:transform .55s,opacity .55s}.shut .petal{transform:scale(.31,.72) translateY(-28px);opacity:.4}.shut .heart{opacity:0}#sky{transition:opacity .6s}#reply,#verdict{color:#f2d390}#reply:empty{margin:0}#prompt button{margin:4px 0;text-align:left}footer{color:#a4bfb6;margin-top:30px;font-size:14px}@media(max-width:790px){section{grid-template-columns:1fr;gap:12px}main{padding:15px}nav button{font-size:14px;padding:9px}nav{gap:6px}aside{padding:16px}}
+</style>
+<main>
+<header><b>learnX &nbsp; / &nbsp; 01</b><span>CORELLIA LAB</span><button id="reset">Reset room</button></header>
+<h1>The Glasshouse</h1>
+<p>Every dawn, two flowers open together. Does one wake the other?</p>
+<nav aria-label="Role"><button>Universe</button><button>Archaeology</button><button>Apprentice</button></nav>
+<section>
+<div class="bench">
+<svg viewBox="0 0 600 370" role="img" aria-label="Two flowering plants under a skylight. Current state is written below.">
+<defs>
+<radialGradient id="light" cy="0%" r="100%"><stop stop-color="#eabc76"/><stop offset=".5" stop-color="#46665a"/><stop offset="1" stop-color="#142625"/></radialGradient>
+<linearGradient id="leaf" x2="1" y2="1"><stop stop-color="#a9d89d"/><stop offset="1" stop-color="#286153"/></linearGradient>
+<path id="blade" d="M0 0Q-58 3 -77 -54Q-12 -51 0 0" fill="url(#leaf)"/>
+<g id="stem"><path d="M0 0Q15 64 0 137" stroke="#82ac82" stroke-width="5" fill="none"/><use href="#blade" x="6" y="82"/><use href="#blade" transform="translate(4 112) scale(-1 .95)"/><path d="M-49 127H49L34 174H-34Z" fill="#815c49"/><path d="M-54 131H54" stroke="#e1a47c" stroke-width="12"/></g>
+<g id="flower"><g class="petal"></g><circle class="heart" r="16" fill="#ffe3a0" stroke="#aa733f" stroke-width="3"/></g>
+</defs>
+<rect id="sky" width="600" height="370" fill="url(#light)"/>
+<g fill="none" stroke="#c9e2c0" opacity=".23" stroke-width="2"><path d="M20 308V125L300 -20L580 125V308M0 99H600M0 307H600M300 0V307M100 0V307M500 0V307M50 0L211 99M550 0L389 99"/></g>
+<circle id="sun" cx="300" cy="53" r="26" fill="#ffe3a4"/>
+<g transform="translate(161 132)"><use href="#stem"/><g id="a" fill="#ff9979"></g></g>
+<g transform="translate(439 132)"><use href="#stem"/><g id="b" fill="#b6b4fa"></g></g>
+<g text-anchor="middle" fill="#ede5cd" font-family="monospace" font-size="16" letter-spacing="3"><text x="161" y="341">EMBER</text><text x="439" y="341">IRIS</text></g>
+</svg>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="controls"><button id="day"></button><button id="left"></button><button id="right"></button></div>
+</div>
+<aside><small id="role"></small><h2 id="title"></h2><div id="prompt"></div><p id="reply" aria-live="polite"></p></aside>
+</section>
+<details open><summary>Field notes · <span id="count"></span></summary>
+<ol id="log" reversed></ol>
+<label for="notes">What would change your mind?</label><textarea id="notes" rows="2" placeholder="Keep a prediction or sketch a test in words…"></textarea>
+<div class="row"><button id="save">Download notes</button><small>Session only · Save before closing</small></div></details>
+<details><summary>Take a shortcut · reveal the mechanism</summary><p id="answer"></p><p>Watch the light alone and both stories fit. Holding one flower shut while the light stays on separates them. This works because each clamp acts on one flower alone. In a real garden you’d have to check that assumption.</p></details>
+<details><summary>Leave the room · a new problem</summary>
+<p>Two bells ring whenever a ferry docks. The keeper thinks the brass bell triggers the silver one. A rival thinks the dock switch rings both independently. Which test separates those two stories?</p>
+<div class="row" id="test"><button>Observe 50 arrivals</button><button>Disable the dock switch</button><button>Silence brass alone at arrival</button></div>
+<p id="verdict" aria-live="polite"></p></details>
+<footer>learnX · Fictional mechanisms and scripted voices. Reset changes the hidden rule and clears the trial log. Your written notes stay until you close or reload this page.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const tabs=[...document.querySelectorAll('nav button')];
+for(const id of ['a','b']){
+  $(id).innerHTML=$('flower').innerHTML;
+  $(id).firstElementChild.innerHTML=Array.from({length:12},(_,i)=>'<ellipse cy="-32" rx="13" ry="34" transform="rotate('+i*30+')" stroke="#172c28" stroke-opacity=".25"/>').join('');
+}
+let chain=true,day=true,left=false,right=false,mode=0,historyLog=[];
+function read(){
+  const a=day&&!left,b=(chain?a:day)&&!right;
+  return {a,b,text:[day?'Day':'Night','Ember '+(a?'open':'shut'),'Iris '+(b?'open':'shut')].join(' · ')};
+}
+function record(action){
+  const state=read();
+  $('sky').style.opacity=day?1:0;
+  $('sun').setAttribute('fill',day?'#ffe3a4':'#bbe1eb');
+  $('a').classList.toggle('shut',!state.a);
+  $('b').classList.toggle('shut',!state.b);
+  $('status').textContent=state.text;
+  $('day').textContent=day?'Set night':'Set day';
+  $('left').textContent=(left?'Release':'Clamp')+' Ember';
+  $('right').textContent=(right?'Release':'Clamp')+' Iris';
+  $('left').setAttribute('aria-pressed',left);
+  $('right').setAttribute('aria-pressed',right);
+  historyLog.unshift(action+' → '+state.text+' | Clamps: '+([left?'Ember':'',right?'Iris':''].filter(Boolean).join(', ')||'none'));
+  const li=document.createElement('li');li.textContent=historyLog[0];$('log').prepend(li);
+  $('log').scrollTop=0;$('count').textContent=historyLog.length+' entries';
+  $('answer').textContent=chain?'Light opens Ember. Ember opens Iris.':'Light opens each flower independently.';
+}
+function panel(){
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  $('role').textContent=['01 / FREE EXPLORATION','02 / ARCHIVE · FICTION','03 / DESIGN REVIEW'][mode];
+  $('title').textContent=['Change one thing','The missing page','Meet Sol'][mode];
+  $('reply').textContent='';
+  const p=$('prompt');
+  function option(label,fn){const b=document.createElement('button');b.textContent=label;b.onclick=fn;p.append(b,document.createElement('br'))}
+  if(mode===0){
+    p.innerHTML='<p>Two stories fit the room. Light might open each flower directly. Or light might open Ember, which in turn opens Iris.</p><p>A clamp holds its flower shut. Try any combination. Can you make the stories predict different outcomes?</p>';
+    option('Give me a small hint',()=>{$('reply').textContent='Keep the light on. Which flower would have to send the signal in the second story?'});
+  }else if(mode===1){
+    p.innerHTML='<p>“Day 16. At dusk both petals folded again. Tomorrow I get one clamp and one hour of daylight.”</p><p>Rewind to that dawn. Which flower will you hold shut? The archive preserves your branch in the log.</p>';
+    for(const name of ['Ember','Iris'])option('Hold '+name+' shut',()=>{
+      day=true;left=name==='Ember';right=!left;
+      record('Archive fork: '+name);
+      p.innerHTML='<p>'+read().text+'</p><p>What does your branch establish? The next page is still sealed.</p>';
+      option('Open the keeper’s page',()=>{
+        $('reply').textContent='“I held Ember shut in daylight. Iris '+(chain?'stayed shut. Ember must be involved, given our two stories.':'opened anyway. She can wake without Ember.')+'” '+(name==='Ember'?'Your branch repeated the keeper’s test.':'Your test held the possible receiver shut. Both stories predicted your result.');
+      });
+      option('Rewind and branch again',panel);
+    });
+  }else{
+    p.innerHTML='<p>Sol says, “I clamped Iris in daylight. Ember stayed open. That proves they respond to light independently.”</p><p>You supervise Sol. What should go into the report?</p>';
+    option('Accept the claim',()=>{$('reply').textContent='Sol asks, “If Ember sends a signal to Iris, why would stopping Iris affect Ember?” Try the reverse test.'});
+    option('Ask for the reverse test',()=>{day=true;left=true;right=false;record('Sol: reverse test');$('reply').textContent='Sol reports, “I held Ember shut. Iris '+(chain?'stayed shut. My claim fails.':'opened. My conclusion survived, but my first test couldn’t establish it.')+'”'});
+    option('Repeat the original test',()=>{day=true;left=false;right=true;record('Sol: replication');$('reply').textContent='Ember still opens. Both explanations predict this, even after a thousand repeats.'});
+  }
+}
+tabs.forEach((b,i)=>b.onclick=()=>{mode=i;panel()});
+for(const id of ['day','left','right'])$(id).onclick=()=>{
+  const label=$(id).textContent;
+  if(id==='day')day=!day;else if(id==='left')left=!left;else right=!right;
+  record(label);
+};
+$('reset').onclick=()=>{
+  chain=!chain;day=true;left=right=false;historyLog=[];$('log').replaceChildren();
+  $('verdict').textContent='';document.querySelectorAll('details').forEach((d,i)=>d.open=i===0);
+  panel();record('New room');
+};
+$('save').onclick=()=>{
+  const a=document.createElement('a');a.download='glasshouse.txt';
+  a.href=URL.createObjectURL(new Blob([$('notes').value+'\n\n'+historyLog.slice().reverse().join('\n')],{type:'text/plain'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+[...$('test').children].forEach((b,i)=>b.onclick=()=>{
+  $('verdict').textContent=['Both stories predict both bells on every ordinary arrival.','With the switch off, both stories allow silence. Keep the signal present.','Yes, assuming silencing brass blocks its signal without disturbing the switch. Silver rings only in the independent story.'][i];
+});
+panel();record('First dawn');
+</script></html>
